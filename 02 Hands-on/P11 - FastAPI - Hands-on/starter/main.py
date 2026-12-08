@@ -54,6 +54,15 @@ def detail_matkul(kode: str):
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}"}
 
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(m: MatkulIn):
+    if any(item["kode"] == m.kode for item in DATA):
+        raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    id_baru = max((item["id"] for item in DATA), default=0) + 1
+    baru = {"id": id_baru, **m.model_dump()}
+    DATA.append(baru)
+    return baru
+
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
