@@ -22,6 +22,11 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+@app.get("/matkul")
+def daftar_matkul(sks: int | None = None, batas: int = 14):
+    hasil = [m for m in DATA if sks is None or m["sks"] == sks]
+    return hasil[:batas]
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
