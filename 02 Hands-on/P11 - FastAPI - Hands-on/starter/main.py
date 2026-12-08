@@ -74,6 +74,14 @@ def ubah_matkul(kode: str, m: MatkulIn):
             return diubah
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for idx, item in enumerate(DATA):
+        if item["kode"] == kode:
+            DATA.pop(idx)
+            return
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
